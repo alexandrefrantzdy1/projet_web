@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio | Développeur & Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. Réinitialisation et Variables (Couleurs Hex / RGBA & Police)
+           ========================================================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            /* Navigation fluide entre les sections */
+        }
+        
+        body {
+            /* Application de la Google Font */
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* Code hexadécimal */
+            color: #1e293b;
+            /* Code hexadécimal */
+            line-height: 1.6;
+        }
+        /* ==========================================================================
+           2. En-tête & Navigation (Contrainte Dégradé & Flexbox)
+           ========================================================================== */
+        
+        .main-header {
+            /* CONTRAINTE : Utilisation obligatoire d'un linear-gradient */
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+            /* CONTRAINTE : Mise en page Flexbox */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            /* RGBA pour la transparence */
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            /* Flexbox pour aligner les liens */
+            gap: 2rem;
+            /* CONTRAINTE : Espacement (gap) */
+        }
+        
+        .main-nav a {
+            color: rgba(255, 255, 255, 0.8);
+            /* Transparence RGBA */
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .main-nav a:hover {
+            color: #38bdf8;
+        }
+        /* ==========================================================================
+           3. Section À Propos / Hero (Mise en page Flexbox & Espacements)
+           ========================================================================== */
+        
+        .hero-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            /* CONTRAINTE : Marges pour aérer */
+            padding: 0 2rem;
+            display: flex;
+            /* Flexbox pour séparer le texte du visuel */
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            /* CONTRAINTE : Margin sous le titre */
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 2rem;
+            /* CONTRAINTE : Margin sous le paragraphe */
+        }
+        
+        .hero-image {
+            flex: 1;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        /* Boutons */
+        
+        .btn-primary {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 0.8rem 1.8rem;
+            /* CONTRAINTE : Padding pour gonfler le bouton */
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        /* ==========================================================================
+           4. Section Portfolio (Mise en page Grid Layout)
+           ========================================================================== */
+        
+        .portfolio-section {
+            background-color: #ffffff;
+            padding: 5rem 2rem;
+            /* CONTRAINTE : Padding important pour aérer la section */
+        }
+        
+        .portfolio-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 3rem;
+        }
+        
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* CONTRAINTE : Utilisation obligatoire de Grid Layout */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            /* Grille responsive automatique */
+            gap: 2.5rem;
+            /* CONTRAINTE : Espacement entre les éléments de la grille */
+        }
+        
+        .project-card {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .project-card h3 {
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+            /* CONTRAINTE : Padding interne */
+            color: #0f172a;
+        }
+        
+        .project-card p {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        /* ==========================================================================
+           5. Section Contact & Pied de page
+           ========================================================================== */
+        
+        .contact-section {
+            text-align: center;
+            max-width: 600px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-section p {
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        
+        .main-footer {
+            background-color: #0f172a;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+        }
+        /* Responsive design pour écrans mobiles (Flexbox empilé verticalement) */
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 2rem;
+                margin: 2rem auto;
+            }
+            .main-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">Alex.Dev</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#a-propos">À Propos</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="a-propos" class="hero-section">
+            <article class="hero-text">
+                <h1>Créer des expériences web uniques</h1>
+                <p>Bienvenue sur mon portfolio. Je suis concepteur web spécialisé dans la création d'interfaces épurées, accessibles et performantes. Découvrez mes dernières réalisations ci-dessous.</p>
+                <a href="#projets" class="btn-primary">Voir mes projets</a>
+            </article>
+
+            <aside class="hero-image">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="Portrait d'Alex, développeur web travaillant sur son ordinateur dans un bureau lumineux">
+            </aside>
+        </section>
+
+        <section id="projets" class="portfolio-section">
+            <h2>Mes Réalisations</h2>
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="Capture d'écran d'une interface de site e-commerce minimaliste affichée sur un écran d'ordinateur">
+                    <h3>E-Commerce Minimaliste</h3>
+                    <p>Refonte complète d'une boutique en ligne axée sur l'expérience utilisateur et la rapidité de chargement.</p>
+                </article>
+
+                <article class="project-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Graphiques financiers colorés et statistiques analytiques affichés sur l'écran d'une tablette numérique">
+                    <h3>Dashboard Analytics</h3>
+                    <p>Création site, lisible et entièrement interactif.</p>
+                </article>
+
+                <article class="project-card">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=500&q=80" alt="Application mobile de voyage et de cartographie ouverte sur un smartphone posé sur une table">
+                    <h3>Application Mobile Voyage</h3>
+                    <p>Maquetting.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Un projet en tête ?</h2>
+            <p>N'hésitez pas à me contacter pour discuter .</p>
+            <a href="mailto:contact@alexandrefrantzdy1@gamil.comdev.com" class="btn-L3 FST">Me contacter par email</a>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Frantzdy.Dev - bon service.</p>
+    </footer>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio | Développeur & Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. Réinitialisation et Variables (Couleurs Hex / RGBA & Police)
+           ========================================================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            /* Navigation fluide entre les sections */
+        }
+        
+        body {
+            /* Application de la Google Font */
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* Code hexadécimal */
+            color: #1e293b;
+            /* Code hexadécimal */
+            line-height: 1.6;
+        }
+        /* ==========================================================================
+           2. En-tête & Navigation (Contrainte Dégradé & Flexbox)
+           ========================================================================== */
+        
+        .main-header {
+            /* CONTRAINTE : Utilisation obligatoire d'un linear-gradient */
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+            /* CONTRAINTE : Mise en page Flexbox */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            /* RGBA pour la transparence */
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            /* Flexbox pour aligner les liens */
+            gap: 2rem;
+            /* CONTRAINTE : Espacement (gap) */
+        }
+        
+        .main-nav a {
+            color: rgba(255, 255, 255, 0.8);
+            /* Transparence RGBA */
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .main-nav a:hover {
+            color: #38bdf8;
+        }
+        /* ==========================================================================
+           3. Section À Propos / Hero (Mise en page Flexbox & Espacements)
+           ========================================================================== */
+        
+        .hero-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            /* CONTRAINTE : Marges pour aérer */
+            padding: 0 2rem;
+            display: flex;
+            /* Flexbox pour séparer le texte du visuel */
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            /* CONTRAINTE : Margin sous le titre */
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 2rem;
+            /* CONTRAINTE : Margin sous le paragraphe */
+        }
+        
+        .hero-image {
+            flex: 1;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        /* Boutons */
+        
+        .btn-primary {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 0.8rem 1.8rem;
+            /* CONTRAINTE : Padding pour gonfler le bouton */
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        /* ==========================================================================
+           4. Section Portfolio (Mise en page Grid Layout)
+           ========================================================================== */
+        
+        .portfolio-section {
+            background-color: #ffffff;
+            padding: 5rem 2rem;
+            /* CONTRAINTE : Padding important pour aérer la section */
+        }
+        
+        .portfolio-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 3rem;
+        }
+        
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* CONTRAINTE : Utilisation obligatoire de Grid Layout */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            /* Grille responsive automatique */
+            gap: 2.5rem;
+            /* CONTRAINTE : Espacement entre les éléments de la grille */
+        }
+        
+        .project-card {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .project-card h3 {
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+            /* CONTRAINTE : Padding interne */
+            color: #0f172a;
+        }
+        
+        .project-card p {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        /* ==========================================================================
+           5. Section Contact & Pied de page
+           ========================================================================== */
+        
+        .contact-section {
+            text-align: center;
+            max-width: 600px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-section p {
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        
+        .main-footer {
+            background-color: #0f172a;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+        }
+        /* Responsive design pour écrans mobiles (Flexbox empilé verticalement) */
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 2rem;
+                margin: 2rem auto;
+            }
+            .main-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">Frantzdy.Dev</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#a-propos">À Propos du site</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="a-propos" class="hero-section">
+            <article class="hero-text">
+                <h1>Créer des expériences web uniques</h1>
+                <p>Bienvenue sur mon portfolio. Je suis concepteur web spécialisé dans la création d'interfaces épurées, accessibles et performantes. Découvrez mes dernières réalisations ci-dessous.</p>
+                <a href="#projets" class="btn-primary">Voir mes projets</a>
+            </article>
+
+            <aside class="hero-image">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="Portrait d'Alex, développeur web travaillant sur son ordinateur dans un bureau lumineux">
+            </aside>
+        </section>
+
+        <section id="projets" class="portfolio-section">
+            <h2>Mes Réalisations</h2>
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="Capture d'écran d'une interface de site e-commerce minimaliste affichée sur un écran d'ordinateur">
+                    <h3>E-Commerce Minimaliste</h3>
+                    <p>Refonte complète d'une boutique,ecole en ligne axée sur l'expérience utilisateur et la rapidité de chargement.</p>
+                </article>
+
+                <article class="project-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Graphiques financiers colorés et statistiques analytiques affichés sur l'écran d'une tablette numérique">
+                    <h3>Dashboard Analytics</h3>
+                    <p>Création d'un tableau de bord de suivi de données en temps réel, épuré, lisible et entièrement interactif.</p>
+                </article>
+
+                <article class="project-card">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=500&q=80" alt="Application mobile de voyage et de cartographie ouverte sur un smartphone posé sur une table">
+                    <h3>Application Mobile Voyage</h3>
+                    <p>Maquettage UX/UI et intégration front-end d'une application de guide touristique local.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Un projet en tête ?</h2>
+            <p>N'hésitez pas à me contacter pour discuter de vos idées de création web ou d'opportunités de collaboration.</p>
+            <a href="mailto:contact@alexandrefrantzdy1@gmail.comdev.com" niveau="btn-L3FST">Me contacter par email</a>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Frantzd.Dev - Tous droits réservés .</p>
+    </footer>
+
+</body>
+
+</html>
